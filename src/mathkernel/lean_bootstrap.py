@@ -354,6 +354,11 @@ def _install_elan(home: Path, timeout: float = SETUP_TIMEOUT) -> None:
         cmd = [str(installer), "-y", "--no-modify-path",
                "--default-toolchain", LEAN_TOOLCHAIN]
         _run_process(cmd, check=True, env=env, timeout=deadline - time.monotonic())
+        # Recent elan versions set the default lazily. Request the pinned
+        # binaries during explicit setup, before invoking lake directly.
+        if not _direct_binary(home, "lake").is_file():
+            _run_process([str(_bin(home, "elan")), "toolchain", "install", LEAN_TOOLCHAIN],
+                         check=True, env=env, timeout=deadline - time.monotonic())
 
 
 def _run_lake(workspace: Path, home: Path, args: list[str], timeout: float = 3600) -> None:
