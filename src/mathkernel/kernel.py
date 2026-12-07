@@ -217,6 +217,7 @@ def _decode_typed_value(value):
             "mathkernel.streaming": frozenset({"FilterState"}),
             "mathkernel.optimization_proofs": frozenset({"MILPCertificate", "MILPProofNode"}),
             "mathkernel.control_sequential": frozenset({"FiniteHorizonLQR", "KalmanState"}),
+            "mathkernel.multivariable": frozenset({"CalculusProblem"}),
             "mathkernel.mpc": frozenset({"MPCPlan"}),
             "mathkernel.riccati": frozenset({"RiccatiCertificate"}),
             "mathkernel.conic": frozenset({"ConicProblem", "ConicCertificate", "ConeBlock"}),
@@ -393,6 +394,13 @@ class MathKernel:
         self.interval = IntervalEngine()
         self.integer = IntegerEngine()
         self.router = CapabilityRouter([self.sympy, self.z3, self.lean, self.interval, self.integer])
+        from .multivariable import OPERATIONS
+        for operation, schema in OPERATIONS.items():
+            self.router.registry.register(Capability(
+                name="calculus." + operation, domain="calculus", operation=operation,
+                input_types=("CalculusProblem",), output_types=("ExpressionArray",),
+                engines=("sympy",), evidence=("symbolic",), handler="kernel:calculus",
+                parameter_schema=schema))
         for capability in (
             Capability(
                 name="transform.apply", domain="transform", operation="apply",
@@ -979,6 +987,10 @@ class MathKernel:
             "workspace": str(spec.workspace) if spec is not None else None,
             "install": "default",
         }
+        import importlib.util
+        import shutil
+        engines["alkahest"] = {"available":importlib.util.find_spec("alkahest") is not None, "operation":"alternate_expand"}
+        engines["woxi"] = {"available":shutil.which("woxi") is not None, "operation":"alternate_expand"}
         return engines
 
     def capabilities(self, detail: str = "full") -> dict:
@@ -1396,6 +1408,7 @@ class MathKernel:
         offset: int = 0,
         limit: int | None = None,
         include_schema: bool = False,
+        allowed_domains: tuple[str, ...] | None = None,
     ) -> dict:
         capabilities = self.router.registry.manifest(
             domain=domain,
@@ -1412,6 +1425,8 @@ class MathKernel:
             raise ValueError("offset must be a nonnegative integer")
         if limit is not None and (isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 100):
             raise ValueError("limit must be an integer from 1 to 100")
+        if allowed_domains is not None:
+            capabilities = [item for item in capabilities if item["domain"] in allowed_domains]
         total = len(capabilities)
         filters = (domain, object_type, input_type, output_type, operation, evidence, trust, verification_method, engine)
         page_limit = 25 if limit is None and all(v is None for v in filters) else limit
@@ -1660,6 +1675,7 @@ class MathKernel:
         # from the implementation class.  Phase F uses canonical class names,
         # so its complete surface can be checked without weakening aliases.
         canonical_typed_types = {
+            "CalculusProblem",
             "StatisticalSample", "VariableSummary", "DescriptiveSummary",
             "CovarianceMatrix", "EmpiricalDistribution",
             "GeneralizedLinearModel", "GLMFit", "NonparametricTestResult",
@@ -1684,6 +1700,8 @@ class MathKernel:
         if not isinstance(sources, list) or any(
                 not isinstance(item, str) or not item for item in sources):
             raise ValueError("typed object sources must be object-id strings")
+        if object_type == "CalculusProblem" and sources != value.expr_ids:
+            raise ValueError("CalculusProblem expression ancestry mismatch")
         source_field = _TYPED_SOURCE_FIELDS.get(object_type)
         if source_field is not None:
             internal_source = getattr(value, source_field, None)
@@ -1876,7 +1894,13 @@ class MathKernel:
         try:
             context_assumptions = self._typed_context_assumptions(
                 str(context_id) if context_id else None)
-            if kind in engineering_types:
+            if kind in {"calculusproblem", "calculus_problem"}:
+                from .multivariable import CalculusProblem
+                value = CalculusProblem.model_validate(definition)
+                sources = value.expr_ids
+                trust = self._input_expr_trust(sources)
+                stored_type = "CalculusProblem"
+            elif kind in engineering_types:
                 stored_type, value, trust, sources = construct_engineering(self, kind, definition)
             elif kind in {"transform_problem", "transformproblem"}:
                 from .integral_transforms import TransformProblem
@@ -2585,6 +2609,9 @@ class MathKernel:
                 errors=[str(exc)],
                 engine="capability_registry",
             )
+        if capability.handler == "kernel:calculus":
+            return self.calculus(operation, value.expr_ids, value.variables,
+                                 value.context_id, parameters)
         supported_handlers = {
             "module:integral_transforms",
             "module:continuous_probability",
@@ -4331,7 +4358,9 @@ class MathKernel:
             trust=trust, conditions=side_conditions or []))
         if out_eid:
             self.expression_producers[out_eid] = step.step_id
-        return MathResult(ok=True, data={"result": display, "result_expr_id": out_eid},
+        return MathResult(ok=True, data={"result": display, "result_expr_id": out_eid,
+                          "representation": "mathir" if out_eid else "unsupported",
+                          **({} if out_eid else {"backend_head": type(out).__name__})},
                           side_conditions=side_conditions or [], warnings=warnings,
                           trust=trust, engine=engine, derivation=[step])
 
@@ -4347,8 +4376,9 @@ class MathKernel:
         except ValueError as exc:
             return MathResult(ok=False,status="error",errors=[str(exc)],engine=engine.name)
         trust = self._trust_min(TrustLevel.SYMBOLIC, expression_trust(self, expr_id))
+        from .applicability import denominator_conditions
         return self._finish_symbolic(out, mode, [expr_id], self._parents_for_exprs([expr_id]),
-                                     engine=engine.name, trust=trust)
+                                     engine=engine.name, trust=trust, side_conditions=denominator_conditions(ir))
 
     def solve(self, expr_id: str, variable: str, context_id: str|None=None):
         ir, err = self._get_expr(expr_id, "sympy")
@@ -4362,11 +4392,16 @@ class MathKernel:
         except (ValueError, TypeError, NotImplementedError) as exc:
             return MathResult(ok=False, status="error", errors=[str(exc)], engine="sympy")
         structured=serialize_solution_set(sol,domain)
+        try:
+            solution_ir = self.sympy.from_sympy(sol).model_dump(mode="json")
+        except ValueError:
+            solution_ir = None
         assumptions=[render_expr(a.expression) for a in ctx.assumptions] if ctx else []
         trust = self._trust_min(TrustLevel.SYMBOLIC, expression_trust(self, expr_id))
         step=self._record(DerivationStep(step_id=self._id("step"),operation="solve",inputs=[expr_id],parents=self._parents_for_exprs([expr_id]),
             output=str(sol),engine="sympy",trust=trust,conditions=assumptions))
-        return MathResult(ok=True,data={"variable":variable,"domain":domain,"solution_set":structured.model_dump(mode="json"),"display":str(sol)},
+        return MathResult(ok=True,data={"variable":variable,"domain":domain,"solution_set":structured.model_dump(mode="json"),"display":str(sol),"solution_ir":solution_ir,
+                  "representation":"mathir" if solution_ir else "unsupported", "backend_head":type(sol).__name__},
             assumptions_used=assumptions,trust=trust,engine="sympy",derivation=[step])
 
     def solve_system(self, expr_ids: list[str], variables: list[str], context_id: str|None=None):
@@ -4417,6 +4452,126 @@ class MathKernel:
         return MathResult(ok=True, data={"variables": variables, "solutions": out_solutions,
             "solution_count": len(out_solutions)}, warnings=warnings,
             trust=TrustLevel.SYMBOLIC, engine="sympy", derivation=[step])
+
+    def context_applicability(self, source_context_id: str, target_context_id: str) -> MathResult:
+        """Check reuse of the same claim under identity symbol mapping."""
+        from .applicability import context_transfer
+        source, error = self._get_context(source_context_id, "context")
+        if error:
+            return error
+        target, error = self._get_context(target_context_id, "context")
+        if error:
+            return error
+        try:
+            obligations = context_transfer(self, source, target)
+            return MathResult(ok=True, engine="context", trust=TrustLevel.SYMBOLIC,
+                data={"source_context_id": source_context_id, "target_context_id": target_context_id,
+                      "scope": "identity substitution, context hypotheses only",
+                      "applicable": all(o["discharged"] for o in obligations), "obligations": obligations})
+        except (ValueError,TypeError) as exc:
+            return MathResult(ok=False,status="error",engine="context",errors=[str(exc)])
+
+    def alternate_expand(self, expr_id: str, variable: str, backend: str, verify_formal: bool = False) -> MathResult:
+        """Expand a univariate rational polynomial using an explicitly selected engine."""
+        from .alternate_cas import checked_expansion
+        from .engines import run_with_timeout
+        ir, error = self._get_expr(expr_id, backend)
+        if error:
+            return error
+        try:
+            value, version, certificate = run_with_timeout(checked_expansion,
+                self.settings.solver_timeout_seconds, ir, variable, backend)
+            result = self._finish_symbolic(value, "expand", [expr_id], self._parents_for_exprs([expr_id]),
+                                            engine=backend)
+            result.data.update(backend_version=version, verification_method="rational_polynomial_coefficients")
+            if certificate:
+                import hashlib
+                result.data["producer_certificate"] = {"language":"lean4","source":certificate,
+                    "sha256":hashlib.sha256(certificate.encode()).hexdigest(),
+                    "symbol_mapping":{"mkx":variable},"status":"exported"}
+            if verify_formal:
+                # Replay a kernel-authored statement over the actual inputs. The
+                # optional package's source is an attachment, never executable input.
+                rhs = self.sympy.from_sympy(value)
+                if self.lean.available and self._input_expr_trust([expr_id]) in (TrustLevel.SYMBOLIC,TrustLevel.EXACT):
+                    status, script, error = self.lean.prove_ring_equivalence(ir, rhs)
+                    result.data["independent_lean_check"] = {"status":status,"script":script,"diagnostic":error}
+                else:
+                    result.data["independent_lean_check"] = {"status":"unavailable"}
+
+            return result
+        except (ValueError, RuntimeError, OSError, TypeError) as exc:
+            return MathResult(ok=False, status="error", engine=backend, errors=[str(exc)])
+
+    def calculus(self, operation: str, expr_ids: list[str], variables: list[str],
+                 context_id: str | None = None, parameters: dict | None = None) -> MathResult:
+        """Return a rectangular array of Cartesian derivative expression handles."""
+        import re
+        from .engines import run_with_timeout
+        from .multivariable import components
+        try:
+            if not (1 <= len(expr_ids) <= 16 and 1 <= len(variables) <= 16):
+                raise ValueError("Provide 1 to 16 components and variables")
+            if len(set(variables)) != len(variables) or any(
+                not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", v) for v in variables
+            ):
+                raise ValueError("Variables must be unique identifiers")
+            irs = []
+            for eid in expr_ids:
+                ir, error = self._get_expr(eid, "sympy")
+                if error:
+                    return error
+                irs.append(ir)
+            ctx = None
+            if context_id:
+                ctx, error = self._get_context(context_id, "sympy")
+                if error:
+                    return error
+            env = self._symbol_env(ctx, *irs)
+            values = [self.sympy.to_sympy(ir, env) for ir in irs]
+            coords = [env.get(v, sp.Symbol(v)) for v in variables]
+            params = dict(parameters or {})
+            from .multivariable import OPERATIONS
+            if set(params) - OPERATIONS.get(operation, {}).keys():
+                raise ValueError("Unknown parameter for this calculus operation")
+            if operation == "joint_limit" and ctx is not None:
+                raise ValueError("Joint-limit witnesses require the full real coordinate domain without extra context")
+            parameter_trust = TrustLevel.EXACT
+            def parse_parameter(value):
+                nonlocal parameter_trust
+                if not isinstance(value, str):
+                    raise ValueError("Mathematical parameters must be expression strings")
+                ir = parse_math(value)
+                parameter_trust = self._trust_min(parameter_trust, self._expr_trust(ir))
+                return self.sympy.to_sympy(ir, env)
+            for key in ("point", "direction", "map"):
+                if key in params:
+                    params[key] = [parse_parameter(v) for v in params[key]]
+            if "bounds" in params:
+                params["bounds"] = [[parse_parameter(v) for v in pair] for pair in params["bounds"]]
+            rows = run_with_timeout(components, self.settings.solver_timeout_seconds, operation, values, coords, params)
+            if isinstance(rows, dict):
+                outcome = rows["outcome"]
+                return MathResult(ok=True, engine="sympy", status="unknown" if outcome=="unknown" else "ok",
+                    semantic_status=ResultStatus(outcome), trust=TrustLevel.UNKNOWN if outcome=="unknown" else TrustLevel.SYMBOLIC,
+                    data={"operation":operation,"variables":variables,"point":parameters["point"],**rows})
+            for row in rows:
+                for value in row:
+                    self.sympy.from_sympy(value)
+            trust = self._trust_min(TrustLevel.SYMBOLIC, parameter_trust, self._input_expr_trust(expr_ids))
+            parents = self._parents_for_exprs(expr_ids)
+            cells = [[self._finish_symbolic(value, operation, expr_ids, parents, trust=trust)
+                      for value in row] for row in rows]
+            return MathResult(ok=True, engine="sympy", trust=trust,
+                data={"operation": operation, "parameters": parameters or {}, "variables": variables,
+                      **({"remainder":"terms of total degree above the truncation order",
+                          "max_total_degree":params.get("degree",2)} if operation=="taylor" else {}),
+                      **({"basis":["d"+v for v in variables]} if operation=="total_differential" else {}), "shape": [len(rows), len(rows[0])],
+                      "result_expr_ids": [[cell.data["result_expr_id"] for cell in row] for row in cells],
+                      "values": [[cell.data["result"] for cell in row] for row in cells]},
+                derivation=[step for row in cells for cell in row for step in cell.derivation])
+        except (ValueError, TypeError) as exc:
+            return MathResult(ok=False, status="error", engine="sympy", errors=[str(exc)])
 
     def differentiate(self, expr_id: str, variable: str, order: int = 1,
                       context_id: str | None = None) -> MathResult:
@@ -4486,14 +4641,21 @@ class MathKernel:
         env = self._symbol_env(ctx, ir)
         try:
             pt = self._parse_bound(point, env)
-            out, had_o_term = self.sympy.series(ir, variable, pt, order, env)
+            out, remainder = self.sympy.series(ir, variable, pt, order, env, include_remainder=True)
         except (ValueError, TypeError, NotImplementedError) as exc:
             return MathResult(ok=False, status="error", errors=[str(exc)], engine="sympy")
         side = []
-        if had_o_term:
+        if remainder is not None:
             side.append(f"Series truncated at order {order}; the O(({variable} - ({point}))^{order}) term was dropped.")
-        return self._finish_symbolic(out, "series", [expr_id, f"{variable} at {point}, order {order}"],
+        result = self._finish_symbolic(out, "series", [expr_id, f"{variable} at {point}, order {order}"],
                                      self._parents_for_exprs([expr_id]), side_conditions=side)
+
+        if remainder is not None:
+            try:
+                result.data["remainder_ir"] = self.sympy.from_sympy(remainder).model_dump(mode="json")
+            except ValueError as exc:
+                result.warnings.append(str(exc))
+        return result
 
     def summation(self, expr_id: str, variable: str, lower: str, upper: str,
                   context_id: str | None = None) -> MathResult:
@@ -8028,7 +8190,41 @@ class MathKernel:
             return MathResult(ok=False, status="error", errors=[f"Invalid substitution: {exc}"], engine="parser")
         trust = self._trust_min(expression_trust(self, expr_id),
                                 *(self._expr_trust(r) for r in replacements.values()))
-        new_ir = _substitute_ir(ir.model_copy(deep=True), replacements)
+        qualification = []
+        for condition in self.expression_provenance.get(expr_id, {}).get("assumptions", []):
+            if not condition.endswith(") != 0"):
+                continue
+            substitutions_sp = {sp.Symbol(name): self.sympy.to_sympy(value)
+                                for name, value in replacements.items()}
+            required = parse_math(condition)
+            check = self.sympy.to_sympy(required).subs(substitutions_sp, simultaneous=True)
+            if check is sp.false:
+                return MathResult(ok=False, status="error", semantic_status=ResultStatus.UNDEFINED,
+                                  engine="mathir", errors=[f"Substitution violates {condition}"])
+            if check is not sp.true:
+                # The expression can be reused after another substitution.
+                qualification.append(f"({render_expr(self.sympy.from_sympy(check.lhs-check.rhs))}) != 0")
+        from .symbolic_functions import OPERATORS
+        from .models import CallNode
+        def contains_operator(node):
+            return ((isinstance(node, CallNode) and node.name in {*OPERATORS, "undefined_call", "bound_dummy"})
+                    or any(contains_operator(a) for a in getattr(node, "args", ()))
+                    or any(contains_operator(a) for a in (getattr(node, "elements", None) or ()))
+                    or any(contains_operator(getattr(node, a)) for a in _CHILD_ATTRS
+                           if getattr(node, a, None) is not None))
+        if contains_operator(ir):
+            try:
+                expr = self.sympy.to_sympy(ir)
+                syms = {sp.Symbol(name): self.sympy.to_sympy(value) for name, value in replacements.items()}
+                bound_names = {str(symbol) for item in sp.preorder_traversal(expr)
+                               for symbol in getattr(item, "bound_symbols", ())}
+                if any(str(symbol) in bound_names for val in syms.values() for symbol in val.free_symbols):
+                    raise ValueError("Replacement would require renaming a bound variable")
+                new_ir = self.sympy.from_sympy(expr.subs(syms, simultaneous=True))
+            except (TypeError, ValueError, NotImplementedError) as exc:
+                return MathResult(ok=False, status="error", errors=[str(exc)], engine="mathir")
+        else:
+            new_ir = _substitute_ir(ir.model_copy(deep=True), replacements)
         out_eid = self._id("expr")
         self.expressions[out_eid] = new_ir
         display = render_expr(new_ir)
@@ -8036,10 +8232,10 @@ class MathKernel:
         step = self._record(DerivationStep(step_id=self._id("step"), operation="substitute",
             inputs=[expr_id, *[f"{k} := {v}" for k, v in substitutions.items()]],
             parents=self._parents_for_exprs([expr_id]), output=display, output_expr_id=out_eid,
-            engine="mathir", trust=trust))
+            engine="mathir", trust=trust, conditions=qualification))
         self.expression_producers[out_eid] = step.step_id
         return MathResult(ok=True, data={"expr_id": out_eid, "result": display,
-            "ir": new_ir.model_dump(mode="json")}, trust=trust, engine="mathir", derivation=[step])
+            "ir": new_ir.model_dump(mode="json")}, trust=trust, engine="mathir", side_conditions=qualification, derivation=[step])
 
     def infer_structure(self, expr_id: str, context_id: str | None = None) -> MathResult:
         ir = self.expressions.get(expr_id)

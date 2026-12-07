@@ -94,6 +94,7 @@ class RealNode(BaseModel):
     kind: Literal["real"] = "real"
     value: str
     precision: int | None = None
+    precision_bits: int | None = Field(default=None, ge=1, le=1_000_000)
     meta: SemanticMeta = Field(default_factory=lambda: SemanticMeta(domain="real", value_type="real"))
 
 

@@ -135,9 +135,14 @@ def prepare(kernel, bound, operation: str) -> OperationFrame:
     if len(loaded) > 1:
         # A context-dependent simplified handle is not a fresh unconstrained
         # expression. Do not reinterpret it under a different assumption set.
-        first = loaded[0].model_dump(exclude={"context_id", "consistency", "derived_facts"})
-        if any(ctx.model_dump(exclude={"context_id", "consistency", "derived_facts"}) != first for ctx in loaded[1:]):
-            raise ValueError("Incompatible contexts on derived expressions; use the original expression under the desired context")
+        from .applicability import context_transfer
+        target = loaded[-1]
+        for source in loaded[:-1]:
+            if source.model_dump(exclude={"context_id"}) == target.model_dump(exclude={"context_id"}):
+                continue
+            if (source.consistency == "inconsistent"
+                    or not all(o["discharged"] for o in context_transfer(kernel, source, target))):
+                raise ValueError("Incompatible contexts on derived expressions; use the original expression under the desired context")
     if loaded:
         ctx = loaded[-1]
         if ctx.consistency == "inconsistent" and operation not in {"check_context", "infer_context"}:

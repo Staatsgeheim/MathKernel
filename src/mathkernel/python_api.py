@@ -76,6 +76,11 @@ class ExpressionHandle:
     def differentiate(self, variable: str, order: int = 1, context_id: str | None = None) -> "ExpressionHandle":
         return self.from_result(self.kernel, self.kernel.differentiate(self.expression_id, variable, order, context_id))
 
+    def integrate(self, variable: str, lower: str | None = None, upper: str | None = None,
+                  context_id: str | None = None) -> "ExpressionHandle":
+        return self.from_result(self.kernel, self.kernel.integrate(
+            self.expression_id, variable, lower, upper, context_id))
+
     def solve(self, variable: str, context_id: str | None = None) -> MathResult:
         return complete_result(self.kernel, self.kernel.solve(self.expression_id, variable, context_id))
 

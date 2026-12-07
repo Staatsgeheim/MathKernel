@@ -6,7 +6,7 @@
 
 Mathematical results carry an explicit **trust level**, an **engine** tag, and a **derivation trail**. Exact computation, checked certificates, symbolic results, certified enclosures, empirical evidence, and formal proofs are distinct claims. Exact arithmetic alone is not a formal proof; approximate-input ancestry must not silently disappear.
 
-[![version](https://img.shields.io/badge/version-1.3.1.dev4-blue)]()
+[![version](https://img.shields.io/badge/version-1.3.1.dev5-blue)]()
 [![python](https://img.shields.io/badge/python-%3E%3D3.11-blue)]()
 [![engines](https://img.shields.io/badge/engines-sympy%20%C2%B7%20z3%20%C2%B7%20lean%20%C2%B7%20numba%20%C2%B7%20cuda-orange)]()
 [![license](https://img.shields.io/badge/license-MIT-lightgrey)]()
@@ -303,9 +303,19 @@ proxy. `MATHKERNEL_SKIP_LEAN_INSTALL=1` additionally blocks explicit setup unles
 mathkernel-mcp
 ```
 
-The server speaks MCP over stdio (FastMCP 3) and ships **core instructions** to the
-client at initialize time: discover → parse → context → trust discipline → async jobs
-→ provenance. 162 tools, all prefixed `math_`.
+The console command defaults to stdio. Select a long-running personal service for notebook or desktop clients with one of these commands.
+
+```sh
+mathkernel-mcp --transport stdio
+mathkernel-mcp --transport streamable-http --port 8000
+mathkernel-mcp --transport sse --port 8000
+```
+
+Streamable HTTP uses `/mcp`. Legacy SSE uses `/sse` and announces a separate POST endpoint. Both bind to loopback by default. Set `--host`, `--port`, `--path` or their `MATHKERNEL_MCP_*` environment equivalents. CLI flags take precedence. Shared services use `--workspace-config`. See [network deployment](SECURITY.md).
+
+Use `--profile calculus` for a smaller catalog or call `math_tool_profile` to change the current session's view. The complete generated tool list and schemas are in [the catalog](examples/reproducibility/tool_catalog.json).
+
+`math_parse("ln(x)")` accepts natural logarithms. Antiderivatives containing `erf` or `atan` now return expression handles. `math_calculus` accepts ordered variables and expression IDs for gradients, Jacobians, Hessians, Cartesian vector calculus, mixed derivatives, iterated integration/limits and polynomial Taylor truncation. For typed workflows create a `CalculusProblem` and call `math_apply`.
 
 Typical agent session:
 
@@ -1007,7 +1017,7 @@ current support limits.
 ## MCP tool surface
 
 <details>
-<summary><b>All 167 tools</b> (click to expand)</summary>
+<summary><b>Tool reference</b> (click to expand)</summary>
 
 | Group | Tools |
 |---|---|

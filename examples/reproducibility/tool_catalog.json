@@ -1,0 +1,5486 @@
+[
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "increment": {
+          "type": "integer"
+        },
+        "modulus": {
+          "type": "integer"
+        },
+        "state": {
+          "type": "integer"
+        },
+        "target_state": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "modulus",
+        "increment",
+        "state",
+        "target_state"
+      ],
+      "type": "object"
+    },
+    "name": "math_affine_conditioned_access"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "type": "string"
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "variable": {
+          "type": "string"
+        },
+        "verify_formal": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "expr_id",
+        "variable",
+        "backend"
+      ],
+      "type": "object"
+    },
+    "name": "math_alternate_expand"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expr_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_analyze"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "object_id": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "parameters": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "object_id",
+        "operation"
+      ],
+      "type": "object"
+    },
+    "name": "math_apply"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "parameters": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "variables": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "operation",
+        "expr_ids",
+        "variables"
+      ],
+      "type": "object"
+    },
+    "name": "math_calculus"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "default": "summary",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "math_capabilities"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "engine": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "include_schema": {
+          "default": false,
+          "type": "boolean"
+        },
+        "input_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "default": 25,
+          "type": "integer"
+        },
+        "object_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "offset": {
+          "default": 0,
+          "type": "integer"
+        },
+        "operation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "output_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "trust": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "verification_method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    },
+    "name": "math_capability_query"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "expr_id": {
+          "type": "string"
+        },
+        "hi": {
+          "type": "string"
+        },
+        "lo": {
+          "type": "string"
+        },
+        "variable": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expr_id",
+        "variable",
+        "lo",
+        "hi"
+      ],
+      "type": "object"
+    },
+    "name": "math_certified_enclose"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind",
+        "params"
+      ],
+      "type": "object"
+    },
+    "name": "math_closure_search"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "language": {
+          "default": "typescript",
+          "type": "string"
+        },
+        "mode": {
+          "default": "generic",
+          "type": "string"
+        },
+        "target": {
+          "default": "evaluate",
+          "type": "string"
+        },
+        "variable": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "expr_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_codegen"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "canonical": {
+          "default": true,
+          "type": "boolean"
+        },
+        "engine": {
+          "default": "auto",
+          "type": "string"
+        },
+        "n_max": {
+          "type": "integer"
+        },
+        "n_min": {
+          "default": 1,
+          "type": "integer"
+        },
+        "workers": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "x_min": {
+          "default": "1",
+          "type": "string"
+        }
+      },
+      "required": [
+        "n_max"
+      ],
+      "type": "object"
+    },
+    "name": "math_collatz_sieve"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "first": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "second": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "system_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "system_id",
+        "first",
+        "second"
+      ],
+      "type": "object"
+    },
+    "name": "math_conditioned_access_compose"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "system_id": {
+          "type": "string"
+        },
+        "target": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "system_id",
+        "target"
+      ],
+      "type": "object"
+    },
+    "name": "math_conditioned_access_solve"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "accesses": {
+          "items": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "coefficients": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "constant": {
+          "default": 0,
+          "type": "integer"
+        },
+        "modulus": {
+          "type": "integer"
+        },
+        "system_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "system_id",
+        "accesses",
+        "coefficients",
+        "modulus"
+      ],
+      "type": "object"
+    },
+    "name": "math_conditioned_closure"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "system_id": {
+          "type": "string"
+        },
+        "transform": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "system_id",
+        "transform"
+      ],
+      "type": "object"
+    },
+    "name": "math_conditioned_symmetry_access"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "source_context_id": {
+          "type": "string"
+        },
+        "target_context_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_context_id",
+        "target_context_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_context_applicability"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_context_check"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "domains": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    },
+    "name": "math_context_create"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_context_infer"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "left": {
+          "type": "string"
+        },
+        "right": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "left",
+        "right"
+      ],
+      "type": "object"
+    },
+    "name": "math_counterexample"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "bound": {
+          "type": "integer"
+        },
+        "engine": {
+          "default": "auto",
+          "type": "string"
+        },
+        "workers": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "bound"
+      ],
+      "type": "object"
+    },
+    "name": "math_cuboid_sweep"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "anyOf": [
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "op": {
+          "type": "string"
+        },
+        "order": {
+          "type": "integer"
+        },
+        "values": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "op",
+        "order"
+      ],
+      "type": "object"
+    },
+    "name": "math_cumulant_compute"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "step_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "step_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_derivation_get"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "step_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "step_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_derivation_trace"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "order": {
+          "default": 1,
+          "type": "integer"
+        },
+        "variable": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expr_id",
+        "variable"
+      ],
+      "type": "object"
+    },
+    "name": "math_differentiate"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "increment": {
+          "type": "integer"
+        },
+        "word_bits": {
+          "type": "integer"
+        },
+        "xor_constant": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "word_bits",
+        "increment",
+        "xor_constant"
+      ],
+      "type": "object"
+    },
+    "name": "math_discover_factor_swap_conditioned_closure"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "constants": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "expression": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "increment": {
+          "type": "integer"
+        },
+        "variable": {
+          "default": "x",
+          "type": "string"
+        },
+        "word_bits": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "expression",
+        "word_bits",
+        "increment",
+        "constants"
+      ],
+      "type": "object"
+    },
+    "name": "math_discover_structural_conditioned_closure"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "type": "string"
+        },
+        "inputs": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "inputs"
+      ],
+      "type": "object"
+    },
+    "name": "math_execute_code"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "formal": {
+          "default": true,
+          "type": "boolean"
+        },
+        "max_steps": {
+          "default": 32,
+          "type": "integer"
+        },
+        "plan_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "plan_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_execute_plan"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "execution_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "execution_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_execution_get"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "deterministic": {
+          "default": true,
+          "type": "boolean"
+        },
+        "include_provenance": {
+          "default": true,
+          "type": "boolean"
+        },
+        "include_reproducibility": {
+          "default": true,
+          "type": "boolean"
+        },
+        "mode": {
+          "default": "portable",
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "viz_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "viz_id",
+        "path"
+      ],
+      "type": "object"
+    },
+    "name": "math_export_artifact"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sonification_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sonification_id",
+        "path"
+      ],
+      "type": "object"
+    },
+    "name": "math_export_audio"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "path"
+      ],
+      "type": "object"
+    },
+    "name": "math_export_research_artifact"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      "required": [
+        "op",
+        "params"
+      ],
+      "type": "object"
+    },
+    "name": "math_finite_fourier_compute"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "mu": {},
+        "observation": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "transition": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "mu",
+        "transition"
+      ],
+      "type": "object"
+    },
+    "name": "math_finite_system_create"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "root": {
+          "type": "string"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "root"
+      ],
+      "type": "object"
+    },
+    "name": "math_formal_project_audit"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "spec": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      "required": [
+        "spec"
+      ],
+      "type": "object"
+    },
+    "name": "math_formal_project_probe"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "depth": {
+          "default": 3,
+          "type": "integer"
+        },
+        "n": {
+          "default": 100,
+          "type": "integer"
+        },
+        "samples": {
+          "default": 8,
+          "type": "integer"
+        },
+        "seed": {
+          "default": 0,
+          "type": "integer"
+        },
+        "variables": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "workers": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    },
+    "name": "math_fuzz_differential"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "values"
+      ],
+      "type": "object"
+    },
+    "name": "math_fwht"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "expr_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expr_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_get"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "c": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "c",
+        "width"
+      ],
+      "type": "object"
+    },
+    "name": "math_gf2_carryfree_cols"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "max_lag": {
+          "type": "integer"
+        },
+        "state": {
+          "type": "integer"
+        },
+        "target": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "columns",
+        "state",
+        "target",
+        "max_lag"
+      ],
+      "type": "object"
+    },
+    "name": "math_gf2_conditioned_access"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "bits_hex": {
+          "type": "string"
+        },
+        "nbits": {
+          "type": "integer"
+        },
+        "verify_from": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "bits_hex",
+        "nbits"
+      ],
+      "type": "object"
+    },
+    "name": "math_gf2_minpoly"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "rows": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "side": {
+          "default": "right",
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rows",
+        "width"
+      ],
+      "type": "object"
+    },
+    "name": "math_gf2_nullspace"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "lag": {
+          "type": "integer"
+        },
+        "sparse_term_limit": {
+          "default": 16,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "columns",
+        "lag"
+      ],
+      "type": "object"
+    },
+    "name": "math_gf2_predictive_closure"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "rows": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "width": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rows",
+        "width"
+      ],
+      "type": "object"
+    },
+    "name": "math_gf2_rank"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "field_id": {
+          "type": "string"
+        },
+        "row_sets": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "field_id",
+        "row_sets"
+      ],
+      "type": "object"
+    },
+    "name": "math_gf2m_closure_roots"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "exponent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "field_id": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "field_id",
+        "operation",
+        "values"
+      ],
+      "type": "object"
+    },
+    "name": "math_gf2m_compute"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "field_id": {
+          "type": "string"
+        },
+        "row": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "field_id",
+        "row"
+      ],
+      "type": "object"
+    },
+    "name": "math_gf2m_coords"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "degree": {
+          "type": "integer"
+        },
+        "reduction": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "degree",
+        "reduction"
+      ],
+      "type": "object"
+    },
+    "name": "math_gf2m_create"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "columns"
+      ],
+      "type": "object"
+    },
+    "name": "math_gf2m_from_transition"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "field_id": {
+          "type": "string"
+        },
+        "k": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "field_id",
+        "k"
+      ],
+      "type": "object"
+    },
+    "name": "math_gf2m_jump_rows"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "field_id": {
+          "type": "string"
+        },
+        "root": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "field_id",
+        "root"
+      ],
+      "type": "object"
+    },
+    "name": "math_gf2m_root_jump_rows"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "generator_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "order": {
+          "default": "lex",
+          "type": "string"
+        },
+        "variables": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "expr_id",
+        "generator_ids",
+        "variables"
+      ],
+      "type": "object"
+    },
+    "name": "math_ideal_membership"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expr_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_infer_structure"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "factor_limit": {
+          "default": 100000,
+          "type": "integer"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "type": "object"
+    },
+    "name": "math_integer_analyze"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "jobs": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "workers": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "jobs"
+      ],
+      "type": "object"
+    },
+    "name": "math_integer_batch"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "factor_limit": {
+          "default": 100000,
+          "type": "integer"
+        },
+        "max_output_digits": {
+          "default": 100000,
+          "type": "integer"
+        },
+        "moduli": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "modulus": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "operation": {
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "operation",
+        "values"
+      ],
+      "type": "object"
+    },
+    "name": "math_integer_compute"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "lower": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "variable": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expr_id",
+        "variable"
+      ],
+      "type": "object"
+    },
+    "name": "math_integrate"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "bounds": {
+          "additionalProperties": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "dps": {
+          "default": 50,
+          "type": "integer"
+        },
+        "expr_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expr_id",
+        "bounds"
+      ],
+      "type": "object"
+    },
+    "name": "math_interval_evaluate"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    },
+    "name": "math_job_list"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "job_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "job_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_job_result"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "job_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "job_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_job_status"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "params": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "name": "math_job_submit"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "exact": {
+          "default": true,
+          "type": "boolean"
+        },
+        "system_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "system_id",
+        "basis"
+      ],
+      "type": "object"
+    },
+    "name": "math_koopman_diagnostics"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "alphas": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "basis": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "connected": {
+          "default": true,
+          "type": "boolean"
+        },
+        "exact": {
+          "default": true,
+          "type": "boolean"
+        },
+        "system_id": {
+          "type": "string"
+        },
+        "tau": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "system_id",
+        "basis",
+        "tau",
+        "alphas"
+      ],
+      "type": "object"
+    },
+    "name": "math_koopman_lagged"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "exact": {
+          "default": true,
+          "type": "boolean"
+        },
+        "system_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "system_id",
+        "basis"
+      ],
+      "type": "object"
+    },
+    "name": "math_koopman_matrix"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "connected": {
+          "default": true,
+          "type": "boolean"
+        },
+        "exact": {
+          "default": true,
+          "type": "boolean"
+        },
+        "h_tuple": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "output_functions": {
+          "items": {},
+          "type": "array"
+        },
+        "system_id": {
+          "type": "string"
+        },
+        "tau": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "system_id",
+        "output_functions",
+        "h_tuple",
+        "tau"
+      ],
+      "type": "object"
+    },
+    "name": "math_koopman_observed"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "exact": {
+          "default": true,
+          "type": "boolean"
+        },
+        "output_functions": {
+          "items": {},
+          "type": "array"
+        },
+        "system_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "system_id",
+        "output_functions",
+        "basis"
+      ],
+      "type": "object"
+    },
+    "name": "math_koopman_transfer"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "exact": {
+          "default": true,
+          "type": "boolean"
+        },
+        "system_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "system_id",
+        "basis"
+      ],
+      "type": "object"
+    },
+    "name": "math_koopman_visibility"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "direction": {
+          "default": "+-",
+          "type": "string"
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "point": {
+          "type": "string"
+        },
+        "variable": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expr_id",
+        "variable",
+        "point"
+      ],
+      "type": "object"
+    },
+    "name": "math_limit"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "b": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "c": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "exact": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "c",
+        "a",
+        "b"
+      ],
+      "type": "object"
+    },
+    "name": "math_lp_solve"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "rows": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "rows"
+      ],
+      "type": "object"
+    },
+    "name": "math_matrix_create"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "matrix_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "matrix_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_matrix_det"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "matrix_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "matrix_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_matrix_eigenvalues"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "matrix_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "matrix_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_matrix_get"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "matrix_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "matrix_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_matrix_inverse"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "left_id": {
+          "type": "string"
+        },
+        "right_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "left_id",
+        "right_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_matrix_multiply"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "matrix_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "matrix_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_matrix_rank"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "matrix_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "matrix_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_matrix_rref"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "matrix_id": {
+          "type": "string"
+        },
+        "rhs_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "matrix_id",
+        "rhs_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_matrix_solve"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "matrix_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "matrix_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_matrix_transpose"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "dps": {
+          "default": 50,
+          "type": "integer"
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "values": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "expr_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_numeric_evaluate"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "definition": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "object_type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "object_type",
+        "definition"
+      ],
+      "type": "object"
+    },
+    "name": "math_object_create"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "object_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "object_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_object_get"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "prefer_gpu": {
+          "default": true,
+          "type": "boolean"
+        },
+        "rhs_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "steps": {
+          "default": 1000,
+          "type": "integer"
+        },
+        "t_span": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "workers": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "y0s": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "rhs_ids",
+        "t_span",
+        "y0s"
+      ],
+      "type": "object"
+    },
+    "name": "math_ode_ensemble"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "ics": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rhs_id": {
+          "type": "string"
+        },
+        "x_var": {
+          "default": "x",
+          "type": "string"
+        },
+        "y_var": {
+          "default": "y",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rhs_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_ode_solve"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "atol": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "dense_output": {
+          "default": false,
+          "type": "boolean"
+        },
+        "dps": {
+          "default": 50,
+          "type": "integer"
+        },
+        "fast": {
+          "default": false,
+          "type": "boolean"
+        },
+        "max_step": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rhs_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rtol": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "steps": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "t_eval": {
+          "anyOf": [
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "t_span": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tol": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "y0": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "rhs_ids",
+        "t_span",
+        "y0"
+      ],
+      "type": "object"
+    },
+    "name": "math_ode_solve_numeric"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "variables": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "expr_id",
+        "variables"
+      ],
+      "type": "object"
+    },
+    "name": "math_optimize_critical_points"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "constraint_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "objective_id": {
+          "type": "string"
+        },
+        "variables": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "objective_id",
+        "constraint_ids",
+        "variables"
+      ],
+      "type": "object"
+    },
+    "name": "math_optimize_kkt"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "expr_id": {
+          "type": "string"
+        },
+        "max_iter": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "start": {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "tol": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "variables": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "expr_id",
+        "variables",
+        "start"
+      ],
+      "type": "object"
+    },
+    "name": "math_optimize_minimize"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "expr_id": {
+          "type": "string"
+        },
+        "starts": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "variables": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "workers": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "expr_id",
+        "variables",
+        "starts"
+      ],
+      "type": "object"
+    },
+    "name": "math_optimize_multistart"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "expression": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expression"
+      ],
+      "type": "object"
+    },
+    "name": "math_parse"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "latex": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "latex"
+      ],
+      "type": "object"
+    },
+    "name": "math_parse_latex"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "c": {
+          "type": "number"
+        },
+        "dt": {
+          "type": "number"
+        },
+        "dx": {
+          "type": "number"
+        },
+        "prefer_gpu": {
+          "default": true,
+          "type": "boolean"
+        },
+        "steps": {
+          "type": "integer"
+        },
+        "u0": {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "u0",
+        "c",
+        "dx",
+        "dt",
+        "steps"
+      ],
+      "type": "object"
+    },
+    "name": "math_pde_advect_1d"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "alphas": {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "dt": {
+          "type": "number"
+        },
+        "dx": {
+          "type": "number"
+        },
+        "prefer_gpu": {
+          "default": true,
+          "type": "boolean"
+        },
+        "steps": {
+          "type": "integer"
+        },
+        "u0": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "workers": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "u0",
+        "alphas",
+        "dx",
+        "dt",
+        "steps"
+      ],
+      "type": "object"
+    },
+    "name": "math_pde_ensemble"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha": {
+          "type": "number"
+        },
+        "dt": {
+          "type": "number"
+        },
+        "dx": {
+          "type": "number"
+        },
+        "prefer_gpu": {
+          "default": true,
+          "type": "boolean"
+        },
+        "steps": {
+          "type": "integer"
+        },
+        "u0": {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "u0",
+        "alpha",
+        "dx",
+        "dt",
+        "steps"
+      ],
+      "type": "object"
+    },
+    "name": "math_pde_heat_1d"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha": {
+          "type": "number"
+        },
+        "dt": {
+          "type": "number"
+        },
+        "dx": {
+          "type": "number"
+        },
+        "prefer_gpu": {
+          "default": true,
+          "type": "boolean"
+        },
+        "steps": {
+          "type": "integer"
+        },
+        "u0": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "u0",
+        "alpha",
+        "dx",
+        "dt",
+        "steps"
+      ],
+      "type": "object"
+    },
+    "name": "math_pde_heat_2d"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha": {
+          "type": "number"
+        },
+        "dx": {
+          "type": "number"
+        },
+        "steps": {
+          "default": 1000,
+          "type": "integer"
+        },
+        "t1": {
+          "type": "number"
+        },
+        "u0": {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "u0",
+        "alpha",
+        "dx",
+        "t1"
+      ],
+      "type": "object"
+    },
+    "name": "math_pde_mol_heat"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "c": {
+          "type": "number"
+        },
+        "dt": {
+          "type": "number"
+        },
+        "dx": {
+          "type": "number"
+        },
+        "prefer_gpu": {
+          "default": true,
+          "type": "boolean"
+        },
+        "steps": {
+          "type": "integer"
+        },
+        "u0": {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "v0": {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "u0",
+        "v0",
+        "c",
+        "dx",
+        "dt",
+        "steps"
+      ],
+      "type": "object"
+    },
+    "name": "math_pde_wave_1d"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "solve_for": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "expr_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_plan"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "plan_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "plan_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_plan_get"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "variable": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expr_id",
+        "variable"
+      ],
+      "type": "object"
+    },
+    "name": "math_poly_discriminant"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "dividend_id": {
+          "type": "string"
+        },
+        "divisor_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "order": {
+          "default": "lex",
+          "type": "string"
+        },
+        "variables": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "dividend_id",
+        "divisor_ids",
+        "variables"
+      ],
+      "type": "object"
+    },
+    "name": "math_poly_divide"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "extension": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "expr_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_poly_factor"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "order": {
+          "default": "lex",
+          "type": "string"
+        },
+        "variables": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "expr_ids",
+        "variables"
+      ],
+      "type": "object"
+    },
+    "name": "math_poly_groebner"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "jobs": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "workers": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "jobs"
+      ],
+      "type": "object"
+    },
+    "name": "math_poly_groebner_batch"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "a_id": {
+          "type": "string"
+        },
+        "b_id": {
+          "type": "string"
+        },
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "variable": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "a_id",
+        "b_id",
+        "variable"
+      ],
+      "type": "object"
+    },
+    "name": "math_poly_resultant"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "likelihood": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "prior": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "prior",
+        "likelihood"
+      ],
+      "type": "object"
+    },
+    "name": "math_prob_bayes"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "joint_probabilities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "x_values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "y_values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "x_values",
+        "y_values",
+        "joint_probabilities"
+      ],
+      "type": "object"
+    },
+    "name": "math_prob_covariance"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "distribution": {
+          "type": "string"
+        },
+        "parameters": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "point": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "query": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "distribution",
+        "parameters",
+        "query"
+      ],
+      "type": "object"
+    },
+    "name": "math_prob_distribution"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "power": {
+          "default": 1,
+          "type": "integer"
+        },
+        "rv_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "rv_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_prob_expectation"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "matrix_id": {
+          "type": "string"
+        },
+        "targets": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "matrix_id",
+        "targets"
+      ],
+      "type": "object"
+    },
+    "name": "math_prob_markov_hitting_time"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "matrix_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "matrix_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_prob_markov_stationary"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "probabilities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "values",
+        "probabilities"
+      ],
+      "type": "object"
+    },
+    "name": "math_prob_rv_create"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "n": {
+          "type": "integer"
+        },
+        "rv_id": {
+          "type": "string"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "rv_id",
+        "n"
+      ],
+      "type": "object"
+    },
+    "name": "math_prob_sample"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "rv_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "rv_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_prob_variance"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "lower": {
+          "type": "string"
+        },
+        "upper": {
+          "type": "string"
+        },
+        "variable": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expr_id",
+        "variable",
+        "lower",
+        "upper"
+      ],
+      "type": "object"
+    },
+    "name": "math_product"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "math_projection_catalog"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "coordinate_names": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence_refs": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "information_loss": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "information_loss_notes": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "metadata": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "parameters": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "payload": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "source_object_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "source_ref": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "trust": {
+          "default": "unknown",
+          "type": "string"
+        },
+        "units": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    },
+    "name": "math_projection_create"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "projection_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "projection_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_projection_describe"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "formal": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "expr_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_prove"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "workers": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "expr_ids"
+      ],
+      "type": "object"
+    },
+    "name": "math_prove_batch"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "formal": {
+          "default": true,
+          "type": "boolean"
+        },
+        "left": {
+          "type": "string"
+        },
+        "right": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "left",
+        "right"
+      ],
+      "type": "object"
+    },
+    "name": "math_prove_equivalence"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "cert_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cert_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_prove_replay"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "type": "string"
+        },
+        "b": {
+          "type": "string"
+        },
+        "cross_check": {
+          "default": true,
+          "type": "boolean"
+        },
+        "dps": {
+          "default": 50,
+          "type": "integer"
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "variable": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expr_id",
+        "variable",
+        "a",
+        "b"
+      ],
+      "type": "object"
+    },
+    "name": "math_quadrature"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expr_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_quantifier_check"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expr_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_quantifier_eliminate"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "workers": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "expr_ids"
+      ],
+      "type": "object"
+    },
+    "name": "math_quantifier_eliminate_batch"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "formal": {
+          "default": true,
+          "type": "boolean"
+        },
+        "max_steps": {
+          "default": 32,
+          "type": "integer"
+        },
+        "solve_for": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "expr_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_reason"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "exact": {
+          "default": true,
+          "type": "boolean"
+        },
+        "system_id": {
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "system_id",
+        "basis"
+      ],
+      "type": "object"
+    },
+    "name": "math_render_koopman"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "step_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "step_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_replay"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "result": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sonification_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "synchronize": {
+          "default": true,
+          "type": "boolean"
+        },
+        "title": {
+          "default": "MathKernel research artifact",
+          "type": "string"
+        },
+        "viz_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    },
+    "name": "math_research_artifact_create"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "length": {
+          "default": 8192,
+          "type": "integer"
+        },
+        "offset": {
+          "default": 0,
+          "type": "integer"
+        },
+        "resource_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "resource_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_result_resource_get"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "b": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "certified": {
+          "default": false,
+          "type": "boolean"
+        },
+        "dps": {
+          "default": 50,
+          "type": "integer"
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "fast": {
+          "default": false,
+          "type": "boolean"
+        },
+        "variable": {
+          "type": "string"
+        },
+        "x0": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "expr_id",
+        "variable"
+      ],
+      "type": "object"
+    },
+    "name": "math_root_find"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "type": "string"
+        },
+        "b": {
+          "type": "string"
+        },
+        "dps": {
+          "default": 50,
+          "type": "integer"
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "intervals": {
+          "default": 64,
+          "type": "integer"
+        },
+        "variable": {
+          "type": "string"
+        },
+        "workers": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "expr_id",
+        "variable",
+        "a",
+        "b"
+      ],
+      "type": "object"
+    },
+    "name": "math_root_scan"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "axis": {
+          "default": -1,
+          "type": "integer"
+        },
+        "cumulative": {
+          "default": false,
+          "type": "boolean"
+        },
+        "rule": {
+          "default": "trapezoid",
+          "type": "string"
+        },
+        "x": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "y": {
+          "items": {},
+          "type": "array"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "name": "math_sampled_quadrature"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "order": {
+          "default": 6,
+          "type": "integer"
+        },
+        "point": {
+          "default": "0",
+          "type": "string"
+        },
+        "variable": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expr_id",
+        "variable"
+      ],
+      "type": "object"
+    },
+    "name": "math_series"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "elements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    },
+    "name": "math_set_create"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "element": {
+          "type": "string"
+        },
+        "set_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "element",
+        "set_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_set_membership"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "type": "string"
+        },
+        "set_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "op",
+        "set_ids"
+      ],
+      "type": "object"
+    },
+    "name": "math_set_op"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "mode": {
+          "default": "simplify",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expr_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_simplify"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "variable": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expr_id",
+        "variable"
+      ],
+      "type": "object"
+    },
+    "name": "math_solve"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "variables": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "expr_ids",
+        "variables"
+      ],
+      "type": "object"
+    },
+    "name": "math_solve_system"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "sonification_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sonification_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_sonification_describe"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "mode": {
+          "default": "auto",
+          "type": "string"
+        },
+        "options": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "type": "object"
+    },
+    "name": "math_sonify"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "default": "stereo",
+          "type": "string"
+        },
+        "observation": {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "options": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "prediction": {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "prediction",
+        "observation"
+      ],
+      "type": "object"
+    },
+    "name": "math_sonify_compare"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "default": "auto",
+          "type": "string"
+        },
+        "options": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "projection_id": {
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "projection_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_sonify_projection"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "numeric": {
+          "default": false,
+          "type": "boolean"
+        },
+        "workers": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "columns"
+      ],
+      "type": "object"
+    },
+    "name": "math_stats_batch_moments"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "expected": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "observed": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "observed"
+      ],
+      "type": "object"
+    },
+    "name": "math_stats_chi2"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "default": "0.95",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "values"
+      ],
+      "type": "object"
+    },
+    "name": "math_stats_confidence_interval"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "x_values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "y_values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "x_values",
+        "y_values"
+      ],
+      "type": "object"
+    },
+    "name": "math_stats_correlation"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "max_order": {
+          "default": 4,
+          "type": "integer"
+        },
+        "values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "values"
+      ],
+      "type": "object"
+    },
+    "name": "math_stats_moments"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "values"
+      ],
+      "type": "object"
+    },
+    "name": "math_stats_order"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "x_values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "y_values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "x_values",
+        "y_values"
+      ],
+      "type": "object"
+    },
+    "name": "math_stats_regression"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "mu0": {
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "values",
+        "mu0"
+      ],
+      "type": "object"
+    },
+    "name": "math_stats_ttest"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "math_store_status"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "expr_id": {
+          "type": "string"
+        },
+        "substitutions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "expr_id",
+        "substitutions"
+      ],
+      "type": "object"
+    },
+    "name": "math_substitute"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expr_id": {
+          "type": "string"
+        },
+        "lower": {
+          "type": "string"
+        },
+        "upper": {
+          "type": "string"
+        },
+        "variable": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expr_id",
+        "variable",
+        "lower",
+        "upper"
+      ],
+      "type": "object"
+    },
+    "name": "math_summation"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "increment": {
+          "type": "integer"
+        },
+        "modulus": {
+          "type": "integer"
+        },
+        "target_constant": {
+          "type": "integer"
+        },
+        "target_kind": {
+          "type": "string"
+        },
+        "variable": {
+          "default": "x",
+          "type": "string"
+        }
+      },
+      "required": [
+        "modulus",
+        "increment",
+        "target_kind",
+        "target_constant"
+      ],
+      "type": "object"
+    },
+    "name": "math_symbolic_conditioned_access"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "constants": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "expression": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "increment": {
+          "type": "integer"
+        },
+        "max_depth": {
+          "default": 2,
+          "type": "integer"
+        },
+        "probe_samples": {
+          "default": 1024,
+          "type": "integer"
+        },
+        "proof_top_k": {
+          "default": 64,
+          "type": "integer"
+        },
+        "variable": {
+          "default": "x",
+          "type": "string"
+        },
+        "word_bits": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "expression",
+        "word_bits",
+        "increment",
+        "constants"
+      ],
+      "type": "object"
+    },
+    "name": "math_synthesize_conditioned_closures"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "constants": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "max_lag": {
+          "type": "integer"
+        },
+        "outputs": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "probe_samples": {
+          "default": 2048,
+          "type": "integer"
+        },
+        "state_words": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "top_k": {
+          "default": 64,
+          "type": "integer"
+        },
+        "word_bits": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "outputs",
+        "word_bits",
+        "constants",
+        "columns",
+        "state_words",
+        "max_lag"
+      ],
+      "type": "object"
+    },
+    "name": "math_synthesize_gf2_vector_conditioned_access"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "exact": {
+          "default": true,
+          "type": "boolean"
+        },
+        "spec": {
+          "type": "string"
+        },
+        "tensor_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "spec",
+        "tensor_ids"
+      ],
+      "type": "object"
+    },
+    "name": "math_tensor_contract"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "entries": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "shape": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "shape",
+        "entries"
+      ],
+      "type": "object"
+    },
+    "name": "math_tensor_create"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "tensor_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tensor_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_tensor_get"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "a_id": {
+          "type": "string"
+        },
+        "b_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "a_id",
+        "b_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_tensor_solve"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    },
+    "name": "math_tool_profile"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "expr_id": {
+          "type": "string"
+        },
+        "units": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "expr_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_unit_check"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "from_unit": {
+          "type": "string"
+        },
+        "to_unit": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "from_unit",
+        "to_unit"
+      ],
+      "type": "object"
+    },
+    "name": "math_unit_convert"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "unit"
+      ],
+      "type": "object"
+    },
+    "name": "math_unit_simplify"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "type": "string"
+        },
+        "checks": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "artifact_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_verify_code"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "matrix_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "object_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "renderer": {
+          "default": "auto",
+          "type": "string"
+        },
+        "step_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "system_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "view": {
+          "default": "auto",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "math_visualize"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "step_id": {
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "step_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_visualize_dag"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "projection_id": {
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "projection_id"
+      ],
+      "type": "object"
+    },
+    "name": "math_visualize_projection"
+  },
+  {
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "updates": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    },
+    "name": "math_yolo_settings"
+  }
+]

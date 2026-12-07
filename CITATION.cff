@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite MathKernel and identify the exact release or Git revision used."
+title: MathKernel
+authors:
+  - family-names: Boone
+    given-names: Maarten
+repository-code: "https://github.com/Staatsgeheim/MathKernel"
+license: MIT
+type: software
+version: "1.3.1.dev5"

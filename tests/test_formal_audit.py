@@ -350,7 +350,7 @@ def test_mcp_audit_is_read_only_allowlisted_and_does_not_register_replay(project
             return register(fn) if fn is not None else register
         def resource(self, *a, **kw): return lambda fn:fn
         def prompt(self, fn=None, **kw): return fn if fn is not None else lambda f:f
-    monkeypatch.setitem(sys.modules,'fastmcp',types.SimpleNamespace(FastMCP=FakeMCP))
+    monkeypatch.setitem(sys.modules,'fastmcp',types.SimpleNamespace(FastMCP=FakeMCP, Context=object))
     monkeypatch.setenv('MATHKERNEL_FORMAL_PROJECT_ROOTS',str(project))
     loadspec=importlib.util.spec_from_file_location('_mathkernel_audit_mcp_contract', Path(__file__).parents[1]/'src/mathkernel_mcp/server.py')
     module=importlib.util.module_from_spec(loadspec)

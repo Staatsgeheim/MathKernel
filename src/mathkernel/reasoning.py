@@ -29,7 +29,32 @@ def _walk(node: Expr, symbols: set[str], calls: set[str], kinds: set[str]) -> No
         _walk(node.left, symbols, calls, kinds); _walk(node.right, symbols, calls, kinds)
     elif isinstance(node, CallNode):
         calls.add(node.name)
-        for a in node.args: _walk(a, symbols, calls, kinds)
+        local = set()
+        for arg in node.args:
+            _walk(arg, local, calls, kinds)
+        if node.name in ("integral", "sum", "product") and node.args:
+            local.clear()
+            _walk(node.args[0],local,calls,kinds)
+            for spec in node.args[1:]:
+                if isinstance(spec, CallNode) and spec.name=="tuple" and spec.args:
+                    var = spec.args[0]
+                    if isinstance(var, SymbolNode) and len(spec.args)>1:
+                        local.discard(var.name)
+                    for bound in spec.args[1:]:
+                        _walk(bound,local,calls,kinds)
+        elif node.name == "undefined_call" and node.args:
+            local.clear()
+            for arg in node.args[1:]:
+                _walk(arg,local,calls,kinds)
+        elif node.name == "bound_dummy":
+            local.clear()
+        elif node.name == "limit" and len(node.args)>=3:
+            local.clear()
+            _walk(node.args[0],local,calls,kinds)
+            if isinstance(node.args[1], SymbolNode):
+                local.discard(node.args[1].name)
+            _walk(node.args[2],local,calls,kinds)
+        symbols.update(local)
     elif isinstance(node, RelationNode):
         _walk(node.left, symbols, calls, kinds); _walk(node.right, symbols, calls, kinds)
     elif isinstance(node, SetNode):

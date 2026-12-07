@@ -8,6 +8,7 @@ import math
 import re
 from lark import Lark, Transformer, UnexpectedInput
 from lark.exceptions import VisitError
+from .symbolic_functions import ALIASES, CONSTANTS, FUNCTIONS
 from .bigint import decimal_to_int
 from .models import (AlgebraicNumberNode, BinaryNode, BinderNode, BoolNode, CallNode, ComplexNode, Expr, IntegerNode,
                      IntervalNode, MembershipNode, NaryNode, ParseAmbiguity, QuantifierNode, RationalNode,
@@ -51,6 +52,8 @@ _ALLOWED_FUNCTIONS = {"sqrt", "sin", "cos", "tan", "exp", "log", "abs", "complex
                       "and", "or", "not",
                       "sumover", "productover",
                       "Naturals", "Integers", "Rationals", "Reals", "Complexes", "EmptySet"}
+
+_ALLOWED_FUNCTIONS.update((*FUNCTIONS, *ALIASES, *CONSTANTS, "piecewise"))
 
 _NAMED_SETS = {"Naturals": "naturals", "Integers": "integers", "Rationals": "rationals",
                "Reals": "reals", "Complexes": "complexes", "EmptySet": "empty"}
@@ -145,6 +148,14 @@ class _ToIR(Transformer):
             if root_index < 0 or root_index > 1_000_000:
                 raise ValueError("rootof root_index must be between 0 and 1,000,000")
             return AlgebraicNumberNode(minimal_polynomial=args[0], root_index=root_index)
+        if name in ALIASES:
+            if len(args) != 1:
+                raise ValueError(f"{name} expects exactly one argument")
+            name = ALIASES[name]
+        if name in CONSTANTS and args:
+            raise ValueError(f"{name} takes no arguments")
+        if name in FUNCTIONS and hasattr(FUNCTIONS[name], "nargs") and len(args) not in FUNCTIONS[name].nargs:
+            raise ValueError(f"Invalid argument count for {name}")
         return CallNode(name=name, args=args)
     def relation(self, xs):
         table = {"=":"eq", "!=":"ne", "<":"lt", "<=":"le", ">":"gt", ">=":"ge"}
@@ -164,7 +175,7 @@ def ambiguity_diagnostics(text: str) -> list[ParseAmbiguity]:
         a, b, x = m.groups()
         out.append(ParseAmbiguity(span=m.group(0), reason="division followed by implicit multiplication",
             candidates=[f"({a}/{b})*{x}", f"{a}/({b}*{x})"], severity="error"))
-    for m in re.finditer(r"\b(sin|cos|tan|log|exp|sqrt|forall|exists|sumover|productover)\s+([A-Za-z_][A-Za-z0-9_]*(?:\s*\^\s*\d+)?)", text):
+    for m in re.finditer(r"\b(sin|cos|tan|ln|log|exp|sqrt|forall|exists|sumover|productover)\s+([A-Za-z_][A-Za-z0-9_]*(?:\s*\^\s*\d+)?)", text):
         fn, arg = m.groups()
         out.append(ParseAmbiguity(span=m.group(0), reason="function application without parentheses",
             candidates=[f"{fn}({arg.replace(' ', '')})"], severity="error"))

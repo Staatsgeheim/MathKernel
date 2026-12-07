@@ -455,7 +455,7 @@ def test_mcp_does_not_expose_correspondence_or_extractor(tmp_path, monkeypatch):
         def prompt(self, fn=None, **_kwargs):
             return fn if fn is not None else lambda function: function
 
-    monkeypatch.setitem(sys.modules, "fastmcp", types.SimpleNamespace(FastMCP=FakeMCP))
+    monkeypatch.setitem(sys.modules, "fastmcp", types.SimpleNamespace(FastMCP=FakeMCP, Context=object))
     load_spec = importlib.util.spec_from_file_location(
         "_mathkernel_correspondence_mcp_contract",
         Path(__file__).parents[1] / "src" / "mathkernel_mcp" / "server.py",

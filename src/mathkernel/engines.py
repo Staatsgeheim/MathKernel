@@ -17,6 +17,7 @@ import tempfile
 from fractions import Fraction
 from pathlib import Path
 import sympy as sp
+from .symbolic_functions import CANONICAL, CONSTANTS, FUNCTIONS, OPERATORS, OPERATOR_NAMES
 from .bigint import decimal_to_int, int_to_decimal
 
 
@@ -187,6 +188,8 @@ class SymPyEngine:
             # to SymPy Float as the *working* precision catastrophically rounds
             # short literals during symbolic manipulation.  Preserve the literal
             # text, but give SymPy a sane minimum working precision.
+            if node.precision_bits is not None:
+                return sp.Float(node.value, precision=node.precision_bits)
             return sp.Float(node.value, max(node.precision or 0, 15))
         if isinstance(node, AlgebraicNumberNode):
             poly_expr = self.to_sympy(node.minimal_polynomial, env)
@@ -218,10 +221,25 @@ class SymPyEngine:
                 if node.args:
                     raise ValueError("pi takes no arguments")
                 return sp.pi
-            funcs = {"sqrt": sp.sqrt, "sin": sp.sin, "cos": sp.cos, "tan": sp.tan,
-                     "exp": sp.exp, "log": sp.log, "abs": sp.Abs,
-                     "factorial": sp.factorial, "gamma": sp.gamma, "binomial": sp.binomial}
-            return funcs[node.name](*[self.to_sympy(a, env) for a in node.args])
+            if node.name == "bound_dummy" and len(node.args)==2:
+                name, index = node.args
+                if isinstance(name, SymbolNode) and isinstance(index,IntegerNode):
+                    return sp.Dummy(name.name,dummy_index=int(index.value))
+                raise ValueError("Invalid dummy symbol")
+            if node.name == "undefined_call" and node.args and isinstance(node.args[0], SymbolNode):
+                return sp.Function(node.args[0].name)(*[self.to_sympy(a,env) for a in node.args[1:]])
+            args = [self.to_sympy(a, env) for a in node.args]
+            if node.name in CONSTANTS and not args:
+                return CONSTANTS[node.name]
+            if node.name in OPERATORS:
+                if node.name == "derivative":
+                    return sp.Derivative(*args, evaluate=False)
+                return OPERATORS[node.name](*args)
+            if node.name == "piecewise":
+                return sp.Piecewise(*args, evaluate=False)
+            if node.name not in FUNCTIONS:
+                raise ValueError(f"Unsupported symbolic call: {node.name}")
+            return FUNCTIONS[node.name](*args)
         if isinstance(node, RelationNode):
             a, b = self.to_sympy(node.left, env), self.to_sympy(node.right, env)
             return {"eq":sp.Eq, "ne":sp.Ne, "lt":sp.Lt, "le":sp.Le,
@@ -260,12 +278,23 @@ class SymPyEngine:
         raise TypeError(type(node))
 
     def from_sympy(self, expr) -> Expr:
+        if isinstance(expr, sp.Dummy):
+            if expr.assumptions0 != sp.Dummy().assumptions0:
+                raise ValueError("Unsupported assumptions on a bound dummy")
+            return CallNode(name="bound_dummy",args=[SymbolNode(name=expr.name), IntegerNode(value=str(expr.dummy_index))])
+        from sympy.core.function import AppliedUndef
+        if isinstance(expr, AppliedUndef):
+            return CallNode(name="undefined_call",args=[SymbolNode(name=expr.func.__name__),
+                            *[self.from_sympy(a) for a in expr.args]])
         if isinstance(expr, sp.Symbol): return SymbolNode(name=str(expr))
         if isinstance(expr, sp.Integer): return IntegerNode(value=int_to_decimal(int(expr)))
         if isinstance(expr, sp.Rational):
             if expr.q == 1: return IntegerNode(value=int_to_decimal(int(expr.p)))
             return RationalNode(numerator=int_to_decimal(int(expr.p)), denominator=int_to_decimal(int(expr.q)))
-        if isinstance(expr, sp.Float): return RealNode(value=str(expr), precision=int(expr._prec))
+        if isinstance(expr, sp.Float):
+            bits = int(expr._prec)
+            digits = max(1, math.ceil(bits * math.log10(2)))
+            return RealNode(value=str(expr.evalf(digits + 4)), precision=digits, precision_bits=bits)
         if isinstance(expr, sp.Add): return NaryNode(kind="add", args=[self.from_sympy(a) for a in expr.args])
         if isinstance(expr, sp.Mul): return NaryNode(kind="mul", args=[self.from_sympy(a) for a in expr.args])
         if isinstance(expr, sp.Pow):
@@ -279,9 +308,28 @@ class SymPyEngine:
         if isinstance(expr, sp.NumberSymbol):
             if expr == sp.E: return CallNode(name="exp", args=[IntegerNode(value="1")])
             if expr == sp.pi: return CallNode(name="pi", args=[])
-        funcs={sp.sin:"sin",sp.cos:"cos",sp.tan:"tan",sp.exp:"exp",sp.log:"log",sp.Abs:"abs",
-               sp.factorial:"factorial",sp.gamma:"gamma",sp.binomial:"binomial"}
-        if expr.func in funcs: return CallNode(name=funcs[expr.func], args=[self.from_sympy(a) for a in expr.args])
+        for name, value in CONSTANTS.items():
+            if expr is value:
+                return CallNode(name=name, args=[])
+        if isinstance(expr, sp.Tuple):
+            return CallNode(name="tuple", args=[self.from_sympy(a) for a in expr.args])
+        if expr.func in OPERATOR_NAMES:
+            return CallNode(name=OPERATOR_NAMES[expr.func], args=[self.from_sympy(a) for a in expr.args])
+        if isinstance(expr, sp.Piecewise):
+            pairs = [CallNode(name="tuple", args=[self.from_sympy(v), self.from_sympy(c)])
+                     for v, c in expr.args]
+            return CallNode(name="piecewise", args=pairs)
+        relations = {sp.Ne: "ne", sp.Lt: "lt", sp.Le: "le", sp.Gt: "gt", sp.Ge: "ge"}
+        if expr.func in relations:
+            return RelationNode(kind=relations[expr.func], left=self.from_sympy(expr.lhs),
+                                right=self.from_sympy(expr.rhs))
+        if expr.func in (sp.And, sp.Or, sp.Not):
+            return BoolNode(op=expr.func.__name__.lower(), args=[self.from_sympy(a) for a in expr.args])
+        if isinstance(expr, sp.Interval):
+            return IntervalNode(lower=self.from_sympy(expr.start), upper=self.from_sympy(expr.end),
+                                lower_closed=not expr.left_open, upper_closed=not expr.right_open)
+        if expr.func in CANONICAL:
+            return CallNode(name=CANONICAL[expr.func], args=[self.from_sympy(a) for a in expr.args])
         named = {sp.S.Naturals: "naturals", sp.S.Integers: "integers", sp.S.Rationals: "rationals",
                  sp.S.Reals: "reals", sp.S.Complexes: "complexes", sp.S.EmptySet: "empty"}
         for singleton, name in named.items():
@@ -338,11 +386,11 @@ class SymPyEngine:
         x = (env or {}).get(variable, sp.Symbol(variable))
         return sp.limit(expr, x, point, dir=direction).doit()
 
-    def series(self, node: Expr, variable: str, point, order: int = 6, env: dict | None = None):
+    def series(self, node: Expr, variable: str, point, order: int = 6, env: dict | None = None, include_remainder: bool = False):
         expr = self.to_sympy(node, env)
         x = (env or {}).get(variable, sp.Symbol(variable))
         expansion = sp.series(expr, x, point, n=order)
-        return expansion.removeO(), expansion.getO() is not None
+        return expansion.removeO(), (expansion.getO() if include_remainder else expansion.getO() is not None)
 
     def summation(self, node: Expr, variable: str, lower, upper, env: dict | None = None):
         expr = self.to_sympy(node, env)

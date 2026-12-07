@@ -209,3 +209,8 @@ See [formal-project-audit.md](formal-project-audit.md) for bounded read-only
 project inspection, operator-owned filesystem access, and the separation between
 source diagnostics and reference-controlled proof replay. Inspection is UNKNOWN;
 unexecuted diagnostics are never certificates.
+
+
+### Composable calculus
+
+Parse natural logarithms as `ln(x)` or `log(x)`. Retrieve `result_expr_id` after integration and pass it to differentiation. For vector-valued workflows use `CalculusProblem` with `expr_ids` and ordered `variables`. Apply `jacobian`, `hessian`, `gradient`, `curl`, `divergence` or `laplacian`. Read `result_expr_ids` using the returned shape. For an iterated integral, provide one pair of expression-string bounds per variable, innermost first.

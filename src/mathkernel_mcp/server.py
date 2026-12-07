@@ -16,12 +16,15 @@ from mathkernel.kernel import MathKernel
 kernel = MathKernel()
 
 try:
-    from fastmcp import FastMCP
+    from fastmcp import FastMCP, Context
 except ImportError as exc:
     FastMCP = None
     _import_error = exc
 
-if FastMCP is not None:
+def create_server(kernel: MathKernel):
+    """Register every component against one private kernel."""
+    if FastMCP is None:
+        raise ImportError("Install mathkernel[mcp] to run the server")
     mcp = FastMCP(
         name="MathKernel MCP",
         instructions="""\
@@ -92,17 +95,44 @@ Integers are passed as decimal strings to preserve arbitrary precision.
 Ambiguous notation (e.g. implicit multiplication '1/2x') is rejected with
 candidates — rewrite it explicitly and retry.""")
 
+    from mathkernel_mcp.profiles import DOMAINS, object_allowed, selected_profile
+
     @mcp.tool
-    def math_capabilities(detail: str = "summary") -> dict:
+    async def math_tool_profile(ctx: Context, profile: str | None = None) -> dict:
+        """List named tool sets or select a view for this client session."""
+        from .profiles import PROFILES
+        maximum = getattr(mcp, "_mathkernel_profile", "full")
+        if profile is not None:
+            if profile not in PROFILES:
+                raise ValueError(f"Unknown profile: {profile}")
+            if maximum != "full" and profile not in {maximum,"core","full"}:
+                raise ValueError("Selected profile is outside the configured profile")
+            allowed = PROFILES[profile]
+            ceiling = PROFILES[maximum]
+            await ctx.reset_visibility()
+            if allowed is not None:
+                await ctx.disable_components(components={"tool"}, match_all=True)
+                await ctx.enable_components(names=(allowed if ceiling is None else allowed & ceiling),
+                                            components={"tool"})
+            await ctx.set_state("mathkernel_tool_profile", maximum if profile=="full" else profile)
+        return {"available": sorted(PROFILES) if maximum=="full" else sorted({maximum,"core","full"}),
+                "startup_profile": maximum, "selected":await selected_profile(ctx,mcp)}
+
+    @mcp.tool
+    async def math_capabilities(ctx: Context, detail: str = "summary") -> dict:
         """Start with a compact domain/engine summary; detail='full' expands it.
 
         Use math_capability_query for paged operations and parameter schemas.
         Large full responses become retrievable, integrity-hashed resources.
         """
+        profile = await selected_profile(ctx,mcp)
+        if profile != "full":
+            return {"profile":profile, "domains":list(DOMAINS[profile]), "discovery":"math_capability_query"}
         return kernel.capabilities(detail=detail)
 
     @mcp.tool
-    def math_capability_query(
+    async def math_capability_query(
+        ctx: Context,
         domain: str | None = None,
         object_type: str | None = None,
         input_type: str | None = None,
@@ -117,7 +147,9 @@ candidates — rewrite it explicitly and retry.""")
         include_schema: bool = False,
     ) -> dict:
         """Query capabilities by domain, types, operation, trust, verifier, or engine."""
+        profile = await selected_profile(ctx,mcp)
         return kernel.capability_query(
+            allowed_domains=DOMAINS.get(profile),
             domain=domain,
             object_type=object_type,
             input_type=input_type,
@@ -140,7 +172,7 @@ candidates — rewrite it explicitly and retry.""")
         return kernel.result_resource_get(resource_id, offset, length)
 
     @mcp.tool
-    def math_object_create(object_type: str, definition: dict) -> dict:
+    async def math_object_create(ctx: Context, object_type: str, definition: dict) -> dict:
         """Create a typed mathematical object for compositional operations.
 
         Supported families include transforms, complex domains/functions,
@@ -153,16 +185,23 @@ candidates — rewrite it explicitly and retry.""")
         conventions, branch metadata, graph certificates, field polynomials,
         and group tables must be explicit.
         """
+        if not object_allowed(await selected_profile(ctx,mcp),object_type):
+            raise ValueError("Object type is outside this tool profile")
         return kernel.object_create(object_type, definition).model_dump(mode="json")
 
     @mcp.tool
-    def math_object_get(object_id: str) -> dict:
+    async def math_object_get(ctx: Context, object_id: str) -> dict:
         """Fetch a typed mathematical object with its source lineage and trust."""
+        profile = await selected_profile(ctx,mcp)
+        if profile != "full":
+            record = kernel._get_math_object_record(object_id)
+            if record and not object_allowed(profile,record["object_type"]):
+                raise ValueError("Object type is outside this tool profile")
         return kernel.object_get(object_id).model_dump(mode="json")
 
     @mcp.tool
-    def math_apply(
-        object_id: str, operation: str, parameters: dict | None = None,
+    async def math_apply(
+        ctx: Context, object_id: str, operation: str, parameters: dict | None = None,
     ) -> dict:
         """Apply a typed operation and return conditions, evidence, and provenance.
 
@@ -173,6 +212,15 @@ candidates — rewrite it explicitly and retry.""")
         Numerical optimization is only globally certified after an independent
         exact certificate check; solver termination alone is a candidate.
         """
+        profile = await selected_profile(ctx,mcp)
+        if profile != "full":
+            record = kernel._get_math_object_record(object_id)
+            if record and not object_allowed(profile,record["object_type"]):
+                raise ValueError("Object type is outside this tool profile")
+            if record:
+                cap = kernel.router.registry.resolve(input_type=record["object_type"],operation=operation)
+                if cap.domain not in DOMAINS[profile]:
+                    raise ValueError("Operation is outside this tool profile")
         return kernel.apply(object_id, operation, parameters).model_dump(mode="json")
 
     @mcp.tool
@@ -424,6 +472,27 @@ candidates — rewrite it explicitly and retry.""")
     def math_differentiate(expr_id: str, variable: str, order: int=1, context_id: str | None=None) -> dict:
         """Differentiate an expression: d^order/d(variable)^order. Returns result_expr_id."""
         return kernel.differentiate(expr_id, variable, order, context_id).model_dump(mode="json")
+
+    @mcp.tool
+    def math_context_applicability(source_context_id: str, target_context_id: str) -> dict:
+        """Check which domain and hypothesis obligations transfer for the same claim."""
+        return kernel.context_applicability(source_context_id, target_context_id).model_dump(mode="json")
+
+    @mcp.tool
+    def math_alternate_expand(expr_id: str, variable: str, backend: str, verify_formal: bool = False) -> dict:
+        """Select alkahest or woxi for coefficient-checked polynomial expansion."""
+        return kernel.alternate_expand(expr_id, variable, backend, verify_formal).model_dump(mode="json")
+
+    @mcp.tool
+    def math_calculus(operation: str, expr_ids: list[str], variables: list[str],
+                      context_id: str | None = None, parameters: dict | None = None) -> dict:
+        """Compute Cartesian gradient, Hessian, Jacobian, divergence, curl or Laplacian.
+        Other operations: mixed_partial (orders), directional (direction), iterated_integral
+        (bounds, innermost first), iterated_limit (point, directions), analytic taylor
+        (point, degree). Mathematical parameters use restricted expression strings.
+        Return a rectangular array of reusable expression IDs in the supplied basis.
+        """
+        return kernel.calculus(operation, expr_ids, variables, context_id, parameters).model_dump(mode="json")
 
     @mcp.tool
     def math_integrate(expr_id: str, variable: str, lower: str | None=None, upper: str | None=None,
@@ -1551,8 +1620,10 @@ candidates — rewrite it explicitly and retry.""")
             "2. If unknown, math_counterexample to search for a refutation.\n"
             "3. Report the trust level and which engines provided evidence."
         )
-else:
-    mcp = None
+    return mcp
+
+
+mcp = create_server(kernel) if FastMCP is not None else None
 
 def main() -> None:
     """Console entry point with an actionable optional-transport error."""
@@ -1562,4 +1633,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    from .cli import main as launch
+    launch(application=mcp)

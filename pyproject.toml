@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mathkernel"
-version = "1.3.1.dev4"
+version = "1.3.1.dev5"
 description = "Evidence-aware multi-engine mathematics runtime for LLMs: exact, symbolic, formal, certified-interval and numeric computation with typed MathIR, trust labels, and full provenance — as a Python library and an MCP server"
 readme = {file = "README.md", content-type = "text/markdown"}
 requires-python = ">=3.11"
@@ -34,11 +34,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-mcp = ["fastmcp>=3,<4"]
+alkahest = ["alkahest==3.15.1"]
+mcp = ["fastmcp>=3.4.13,<4"]
 dev = ["pytest>=8"]
 # Complete CPU test suite. Lean setup and CUDA hardware remain explicit.
 test = [
-  "pytest>=8", "fastmcp>=3,<4", "numba>=0.59",
+  "pytest>=8", "fastmcp>=3.4.13,<4", "numba>=0.59",
   "antlr4-python3-runtime==4.11", "matplotlib>=3.8",
   "scipy>=1.11", "clarabel>=0.11,<1", "python-flint>=0.6",
 ]
@@ -62,7 +63,7 @@ conic = ["clarabel>=0.11,<1", "scipy>=1.11"]
 certified = ["python-flint>=0.6"]
 
 [project.scripts]
-mathkernel-mcp = "mathkernel_mcp.server:main"
+mathkernel-mcp = "mathkernel_mcp.cli:main"
 mathkernel-lean-setup = "mathkernel.lean_bootstrap:main"
 mathkernel-formal-audit = "mathkernel.formal_audit.__main__:main"
 
